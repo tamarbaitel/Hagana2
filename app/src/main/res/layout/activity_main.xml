@@ -5,6 +5,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="24dp"
+    android:background="#F8BBD0"
     android:gravity="center_horizontal">
 
     <TextView
@@ -27,7 +28,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="תפקיד"
-        android:inputType="textCapSentences" />
+        android:inputType="text" />
 
     <EditText
         android:id="@+id/etPhone"
@@ -54,6 +55,7 @@
         android:id="@+id/btnAbout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="אודות" />
+        android:text="אודות"
+        android:layout_marginTop="10dp" />
 
 </LinearLayout>
