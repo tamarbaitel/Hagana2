@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "194356923184",
+    "project_id": "card-hagana",
+    "storage_bucket": "card-hagana.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:194356923184:android:6b06d543d1b16c07f896f5",
+        "android_client_info": {
+          "package_name": "com.example.myapplication14"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCWlSuVQuCCl030CYPxiOORLvolwVEbOo0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
