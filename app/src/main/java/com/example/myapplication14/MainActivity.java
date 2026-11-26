@@ -43,6 +43,8 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        FirebaseConfig.ensureInitialized(this);
+
         etName = findViewById(R.id.etName);
         etJob = findViewById(R.id.etJob);
         etPhone = findViewById(R.id.etPhone);
@@ -53,12 +55,14 @@ public class MainActivity extends AppCompatActivity {
         createNotificationChannel();
         requestNotificationPermissionIfNeeded();
 
-        btnCreate.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                saveCard();
-            }
-        });
+        if (btnCreate != null) {
+            btnCreate.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    saveCard();
+                }
+            });
+        }
 
         if (btnCancelNotif != null) {
             btnCancelNotif.setOnClickListener(new View.OnClickListener() {
@@ -118,18 +122,12 @@ public class MainActivity extends AppCompatActivity {
                                            @NonNull String[] permissions,
                                            @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == REQ_POST_NOTIFICATIONS) {
-            if (grantResults.length == 0 || grantResults[0] != PackageManager.PERMISSION_GRANTED) {
-                Toast.makeText(this, "אין הרשאה להצגת התראות", Toast.LENGTH_SHORT).show();
-            }
-        }
     }
 
     private void notifyCardSaved(Card c) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
                     != PackageManager.PERMISSION_GRANTED) {
-                Toast.makeText(this, "אין הרשאה להצגת התראות", Toast.LENGTH_SHORT).show();
                 return;
             }
         }
@@ -171,10 +169,6 @@ public class MainActivity extends AppCompatActivity {
 
         if (name.isEmpty()) {
             Toast.makeText(this, "חובה למלא שם", Toast.LENGTH_SHORT).show();
-            return;
-        }
-        if (!FirebaseConfig.isConfigured()) {
-            Toast.makeText(this, "חסרים ערכים ב-FirebaseConfig.java", Toast.LENGTH_LONG).show();
             return;
         }
 

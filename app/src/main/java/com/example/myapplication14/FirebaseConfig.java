@@ -3,6 +3,7 @@ package com.example.myapplication14;
 import android.content.Context;
 
 import com.google.firebase.FirebaseApp;
+import com.google.firebase.FirebaseOptions;
 
 public class FirebaseConfig {
 
@@ -20,7 +21,10 @@ public class FirebaseConfig {
         }
         Context appContext = context.getApplicationContext();
         if (FirebaseApp.getApps(appContext).isEmpty()) {
-            FirebaseApp.initializeApp(appContext);
+            FirebaseOptions options = new FirebaseOptions.Builder()
+                    .setDatabaseUrl(DATABASE_URL.trim())
+                    .build();
+            FirebaseApp.initializeApp(appContext, options);
         }
     }
 }

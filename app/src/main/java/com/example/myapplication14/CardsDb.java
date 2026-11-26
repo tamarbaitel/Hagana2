@@ -9,10 +9,7 @@ public class CardsDb {
 
     public static DatabaseReference cards(Context context) {
         FirebaseConfig.ensureInitialized(context);
-        String url = FirebaseConfig.DATABASE_URL != null ? FirebaseConfig.DATABASE_URL.trim() : "";
-        FirebaseDatabase db = url.isEmpty()
-                ? FirebaseDatabase.getInstance()
-                : FirebaseDatabase.getInstance(url);
+        FirebaseDatabase db = FirebaseDatabase.getInstance(FirebaseConfig.DATABASE_URL.trim());
         return db.getReference("cards");
     }
 }
