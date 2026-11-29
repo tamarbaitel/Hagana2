@@ -1,6 +1,7 @@
 
 package com.example.myapplication14;
 import android.content.Intent;
+import android.content.ActivityNotFoundException;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
@@ -68,7 +69,11 @@ public class CardActivity extends AppCompatActivity {
         } else if (id == R.id.action_call) {
             if (phone != null && !phone.trim().isEmpty()) {
                 Intent dialIntent = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + phone.trim()));
-                startActivity(dialIntent);
+                try {
+                    startActivity(dialIntent);
+                } catch (ActivityNotFoundException e) {
+                    Toast.makeText(this, "לא ניתן לפתוח את החייגן", Toast.LENGTH_SHORT).show();
+                }
             } else {
                 Toast.makeText(this, "אין מספר טלפון", Toast.LENGTH_SHORT).show();
             }
@@ -79,7 +84,11 @@ public class CardActivity extends AppCompatActivity {
                 if (!url.startsWith("http://") && !url.startsWith("https://")) {
                     url = "https://" + url;
                 }
-                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                } catch (ActivityNotFoundException e) {
+                    Toast.makeText(this, "לא ניתן לפתוח את האתר", Toast.LENGTH_SHORT).show();
+                }
             } else {
                 Toast.makeText(this, "אין כתובת אתר", Toast.LENGTH_SHORT).show();
             }
