@@ -1,10 +1,1 @@
-<?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
-
-    <item
-        android:id="@+id/action_list"
-        android:title="הכרטיסים שלי"
-        app:showAsAction="never" />
-
-</menu>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"><item android:id="@+id/action_clear" android:title="↻" app:showAsAction="always"/><item android:id="@+id/action_demo" android:title="דוגמה" app:showAsAction="always"/><item android:id="@+id/action_list" android:title="הכרטיסים שלי" app:showAsAction="never"/><item android:id="@+id/action_about" android:title="אודות" app:showAsAction="never"/><item android:id="@+id/action_cancel" android:title="בטל התראה" app:showAsAction="never"/></menu>

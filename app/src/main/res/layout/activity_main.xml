@@ -1,57 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fillViewport="true">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
-
-        <EditText
-            android:id="@+id/etName"
-            android:layout_width="match_parent"
-            android:layout_height="139dp"
-            android:layout_marginBottom="8dp"
-            android:hint="שם" />
-
-        <EditText
-            android:id="@+id/etJob"
-            android:layout_width="match_parent"
-            android:layout_height="94dp"
-            android:layout_marginBottom="8dp"
-            android:hint="תפקיד" />
-
-        <EditText
-            android:id="@+id/etPhone"
-            android:layout_width="match_parent"
-            android:layout_height="128dp"
-            android:layout_marginBottom="8dp"
-            android:hint="טלפון"
-            android:inputType="phone" />
-
-        <EditText
-            android:id="@+id/etSite"
-            android:layout_width="match_parent"
-            android:layout_height="84dp"
-            android:layout_marginBottom="12dp"
-            android:hint="אתר" />
-
-        <Button
-            android:id="@+id/btnCreate"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:text="צור כרטיס" />
-
-        <Button
-            android:id="@+id/btnCancelNotif"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="בטל התראה" />
-
-    </LinearLayout>
-
-</ScrollView>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#F1F1F8"><LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp" android:layoutDirection="rtl">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="שם" android:textColor="#66636F" android:textSize="13sp" android:layout_marginTop="8dp"/>
+<EditText android:id="@+id/etName" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:padding="8dp" android:singleLine="true" android:inputType="textPersonName" android:background="@drawable/field" android:gravity="start"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="תפקיד" android:textColor="#66636F" android:textSize="13sp" android:layout_marginTop="8dp"/>
+<EditText android:id="@+id/etJob" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:padding="8dp" android:singleLine="true" android:inputType="text" android:background="@drawable/field" android:gravity="start"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="טלפון" android:textColor="#66636F" android:textSize="13sp" android:layout_marginTop="8dp"/>
+<EditText android:id="@+id/etPhone" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:padding="8dp" android:singleLine="true" android:inputType="phone" android:background="@drawable/field" android:gravity="end"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="אתר" android:textColor="#66636F" android:textSize="13sp" android:layout_marginTop="8dp"/>
+<EditText android:id="@+id/etSite" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:padding="8dp" android:singleLine="true" android:inputType="textUri" android:background="@drawable/field" android:gravity="end"/>
+<androidx.appcompat.widget.AppCompatButton android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/btnCreate" android:text="צור כרטיס" android:textColor="#FFFFFF" android:background="@drawable/pill" android:layout_marginTop="10dp" android:minHeight="46dp" android:textStyle="bold"/>
+</LinearLayout></ScrollView>

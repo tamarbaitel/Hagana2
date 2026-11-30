@@ -1,36 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp">
-
-    <TextView
-        android:id="@+id/tvCount"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
-        android:text="טוען מהענן..."
-        android:textSize="16sp" />
-
-    <Button
-        android:id="@+id/btnAdd"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
-        android:text="➕ כרטיס חדש" />
-
-    <SearchView
-        android:id="@+id/searchCards"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:iconifiedByDefault="false"
-        android:queryHint="חיפוש לפי שם או תפקיד" />
-
-    <ListView
-        android:id="@+id/lvCards"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
-
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp" android:layoutDirection="rtl" android:background="#F1F1F8">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/tvCount" android:text="טוען מהענן..."/>
+<androidx.appcompat.widget.AppCompatButton android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/btnAdd" android:text="＋ כרטיס חדש" android:textColor="#60439B" android:background="@drawable/outline" android:layout_marginTop="10dp" android:minHeight="46dp" android:textStyle="bold"/>
+<ListView android:id="@+id/lvCards" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/list_bg" android:divider="#E6E4ED" android:dividerHeight="1dp"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="לחיצה = פתיחה · לחיצה ארוכה = מחיקה" android:gravity="center" android:textSize="12sp" android:layout_marginTop="10dp"/>
 </LinearLayout>

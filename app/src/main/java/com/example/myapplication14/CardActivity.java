@@ -1,5 +1,6 @@
-
 package com.example.myapplication14;
+
+import android.content.Context;
 import android.content.Intent;
 import android.content.ActivityNotFoundException;
 import android.net.Uri;
@@ -8,35 +9,56 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.TextView;
 import android.widget.Toast;
-
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class CardActivity extends AppCompatActivity {
-
     private String key, name, job, phone, site;
+
+    public static Intent intentFor(Context context, Card card) {
+        Intent intent = new Intent(context, CardActivity.class);
+        intent.putExtra("key", card.getKey());
+        intent.putExtra("name", card.getName());
+        intent.putExtra("job", card.getJob());
+        intent.putExtra("phone", card.getPhone());
+        intent.putExtra("site", card.getSite());
+        return intent;
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_card);
         setTitle("הכרטיס");
-
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         key = getIntent().getStringExtra("key");
         name = getIntent().getStringExtra("name");
         job = getIntent().getStringExtra("job");
         phone = getIntent().getStringExtra("phone");
         site = getIntent().getStringExtra("site");
+        ((TextView) findViewById(R.id.tvName)).setText(name);
+        ((TextView) findViewById(R.id.tvJob)).setText(job);
+        ((TextView) findViewById(R.id.tvPhone)).setText("📞 " + phone);
+        ((TextView) findViewById(R.id.tvSite)).setText("🌐 " + site);
+        findViewById(R.id.tvPhone).setOnClickListener(v -> dial());
+        findViewById(R.id.tvSite).setOnClickListener(v -> website());
+    }
 
-        TextView tvName = findViewById(R.id.tvName);
-        TextView tvJob = findViewById(R.id.tvJob);
-        TextView tvPhone = findViewById(R.id.tvPhone);
-        TextView tvSite = findViewById(R.id.tvSite);
+    private void dial() {
+        if (phone != null && !phone.isEmpty())
+            launch(new Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", phone, null)));
+    }
 
-        if (tvName != null) tvName.setText(name);
-        if (tvJob != null) tvJob.setText(job);
-        if (tvPhone != null) tvPhone.setText(phone);
-        if (tvSite != null) tvSite.setText(site);
+    private void website() {
+        if (site == null || site.isEmpty()) return;
+        String url = site.startsWith("https://") || site.startsWith("http://") ? site : "https://" + site;
+        launch(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+    }
+
+    private void launch(Intent intent) {
+        try { startActivity(intent); }
+        catch (ActivityNotFoundException e) {
+            Toast.makeText(this, "לא נמצאה אפליקציה מתאימה", Toast.LENGTH_SHORT).show();
+        }
     }
 
     @Override
@@ -46,55 +68,23 @@ public class CardActivity extends AppCompatActivity {
     }
 
     @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+    public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
-
-        if (id == R.id.action_edit) {
-            Intent intent = new Intent(this, MainActivity.class);
-            intent.putExtra("key", key);
-            intent.putExtra("name", name);
-            intent.putExtra("job", job);
-            intent.putExtra("phone", phone);
-            intent.putExtra("site", site);
-            startActivity(intent);
+        if (id == android.R.id.home) finish();
+        else if (id == R.id.action_call) dial();
+        else if (id == R.id.action_web) website();
+        else if (id == R.id.action_share) {
+            Intent share = new Intent(Intent.ACTION_SEND);
+            share.setType("text/plain");
+            share.putExtra(Intent.EXTRA_TEXT, name + "\n" + job + "\n" + phone + "\n" + site);
+            launch(Intent.createChooser(share, "שתף כרטיס"));
+        } else if (id == R.id.action_edit) {
+            if (key == null) return true;
+            Intent edit = new Intent(this, MainActivity.class);
+            edit.putExtras(getIntent());
+            startActivity(edit);
             finish();
-            return true;
-        } else if (id == R.id.action_share) {
-            String text = "שם: " + name + "\nתפקיד: " + job + "\nטלפון: " + phone + "\nאתר: " + site;
-            Intent shareIntent = new Intent(Intent.ACTION_SEND);
-            shareIntent.setType("text/plain");
-            shareIntent.putExtra(Intent.EXTRA_TEXT, text);
-            startActivity(Intent.createChooser(shareIntent, "שתף כרטיס"));
-            return true;
-        } else if (id == R.id.action_call) {
-            if (phone != null && !phone.trim().isEmpty()) {
-                Intent dialIntent = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + phone.trim()));
-                try {
-                    startActivity(dialIntent);
-                } catch (ActivityNotFoundException e) {
-                    Toast.makeText(this, "לא ניתן לפתוח את החייגן", Toast.LENGTH_SHORT).show();
-                }
-            } else {
-                Toast.makeText(this, "אין מספר טלפון", Toast.LENGTH_SHORT).show();
-            }
-            return true;
-        } else if (id == R.id.action_web) {
-            if (site != null && !site.trim().isEmpty()) {
-                String url = site.trim();
-                if (!url.startsWith("http://") && !url.startsWith("https://")) {
-                    url = "https://" + url;
-                }
-                try {
-                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
-                } catch (ActivityNotFoundException e) {
-                    Toast.makeText(this, "לא ניתן לפתוח את האתר", Toast.LENGTH_SHORT).show();
-                }
-            } else {
-                Toast.makeText(this, "אין כתובת אתר", Toast.LENGTH_SHORT).show();
-            }
-            return true;
-        }
-
-        return super.onOptionsItemSelected(item);
+        } else return super.onOptionsItemSelected(item);
+        return true;
     }
 }
